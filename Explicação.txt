@@ -1,0 +1,185 @@
+# Sistema de Nutrigenética - Instruções de Instalação e Execução
+
+## 📋 Pré-requisitos
+
+Certifique-se de ter Python 3.8+ instalado no seu sistema.
+
+## 🚀 Instalação
+
+### 1. Instalar as dependências necessárias
+
+```bash
+pip install streamlit pandas plotly sqlite3 hashlib datetime
+```
+
+**Nota:** `sqlite3`, `hashlib` e `datetime` já vêm incluídos no Python padrão.
+
+### 2. Salvar o código
+
+1. Copie todo o código Python fornecido
+2. Salve em um arquivo chamado `nutrigenetica_app.py`
+
+### 3. Executar a aplicação
+
+```bash
+streamlit run nutrigenetica_app.py
+```
+
+## 🔐 Acesso Inicial
+
+- **Usuário:** admin
+- **Senha:** admin123
+
+## 📊 Funcionalidades do Sistema
+
+### 1. **Dashboard**
+- Visão geral do sistema
+- Estatísticas de genes, marcadores e pacientes
+- Gráficos de distribuição de evidências
+
+### 2. **Gerenciar Genes**
+- Cadastrar novos genes
+- Visualizar genes existentes
+- Exemplo: CYP1A2, MTHFR, APOE
+
+### 3. **Gerenciar Marcadores**
+- Cadastrar SNPs com níveis de evidência
+- Sistema de classificação: +++, ++, +, Nenhum
+- Associar marcadores aos genes
+
+### 4. **Gerenciar Pacientes**
+- Cadastro de pacientes
+- Informações básicas (nome, CPF, data nascimento)
+
+### 5. **Resultados de Testes**
+- Inserir resultados genéticos
+- Interpretação automática baseada na evidência
+- Comparação com banco de dados de marcadores
+
+### 6. **Relatórios**
+- Estatísticas detalhadas
+- Análise de níveis de evidência
+- Relatórios por paciente
+
+## 🧬 Exemplo de Uso Prático
+
+### Passo 1: Cadastrar um Gene
+```
+Símbolo: CYP1A2
+Nome: Cytochrome P450 1A2  
+Descrição: Gene responsável pelo metabolismo da cafeína
+```
+
+### Passo 2: Cadastrar um Marcador
+```
+Gene: CYP1A2
+SNP ID: rs762551
+Variante: A>C
+Evidência: +++
+Significado: Metabolismo lento/rápido de cafeína
+```
+
+### Passo 3: Cadastrar um Paciente
+```
+Nome: Maria Silva
+CPF: 123.456.789-00
+Data Nascimento: 01/01/1990
+Gênero: F
+```
+
+### Passo 4: Inserir Resultado
+```
+Paciente: Maria Silva
+Marcador: CYP1A2 - rs762551
+Genótipo: CC
+Interpretação: Metabolizador lento de cafeína
+Recomendações: Reduzir consumo de cafeína
+```
+
+## 🗃️ Estrutura do Banco de Dados
+
+O sistema cria automaticamente um arquivo `nutrigenetica.db` com as seguintes tabelas:
+
+- **usuarios**: Sistema de login
+- **genes**: Informações dos genes
+- **marcadores**: SNPs e níveis de evidência  
+- **pacientes**: Dados dos pacientes
+- **resultados_pacientes**: Resultados dos testes genéticos
+
+## 🔧 Troubleshooting
+
+### Erro de Importação
+Se houver erro com as importações, instale individualmente:
+```bash
+pip install streamlit
+pip install pandas
+pip install plotly
+```
+
+### Porta em Uso
+Se a porta 8501 estiver ocupada:
+```bash
+streamlit run nutrigenetica_app.py --server.port 8502
+```
+
+### Problemas com Banco
+Delete o arquivo `nutrigenetica.db` e execute novamente o sistema.
+
+## 📚 Conceitos de Bioinformática Implementados
+
+### 1. **Polimorfismos SNP (Single Nucleotide Polymorphism)**
+- Variações de um único nucleotídeo no DNA
+- Identificados por rs numbers (ex: rs762551)
+- Base da medicina personalizada
+
+### 2. **Níveis de Evidência Científica**
+- **+++**: Evidência forte (múltiplos estudos, grandes populações)
+- **++**: Evidência moderada (alguns estudos consistentes)
+- **+**: Evidência fraca (estudos limitados)
+- **Nenhum**: Sem evidência científica robusta
+
+### 3. **Nutrigenética**
+- Estuda como variações genéticas afetam a resposta aos nutrientes
+- Permite recomendações nutricionais personalizadas
+- Exemplos: metabolismo de cafeína, folato, vitaminas
+
+### 4. **Medicina Personalizada**
+- Tratamento baseado no perfil genético individual
+- Reduz efeitos adversos
+- Melhora eficácia terapêutica
+
+## 🎯 Exercícios Sugeridos
+
+### Para Praticar Python:
+1. Adicione validação de CPF
+2. Implemente exportação de relatórios em PDF
+3. Crie sistema de backup do banco
+
+### Para Praticar Bioinformática:
+1. Adicione mais genes relacionados à nutrição
+2. Implemente cálculos de scores de risco
+3. Crie alertas para interações gene-nutriente
+
+### Para Praticar Banco de Dados:
+1. Otimize consultas com índices
+2. Implemente histórico de alterações
+3. Adicione constraints de integridade
+
+## 🔬 Genes Sugeridos para Teste
+
+1. **CYP1A2** - Metabolismo de cafeína
+2. **MTHFR** - Metabolismo de folato
+3. **FTO** - Regulação do apetite
+4. **APOE** - Metabolismo de lipídios
+5. **COMT** - Neurotransmissores
+6. **ACE** - Regulação da pressão arterial
+7. **ALDH2** - Metabolismo de álcool
+
+## 📖 Referências para Estudo
+
+- NCBI dbSNP: https://www.ncbi.nlm.nih.gov/snp/
+- ClinVar: https://www.ncbi.nlm.nih.gov/clinvar/
+- PharmGKB: https://www.pharmgkb.org/
+- Nutrigenomics Organization: https://nutrigenomics.org/
+
+Este sistema serve como base sólida para seus estudos em bioinformática aplicada à nutrigenética!
